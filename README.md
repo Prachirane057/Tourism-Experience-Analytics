@@ -89,4 +89,4 @@ On this machine, `scikit-learn` fails to import under Windows Smart App Control 
 - **Classification (best: LightGBM):** Accuracy `0.5211`, Macro F1 `0.3832`, Weighted F1 `0.4897` (baseline accuracy `0.4085`).
 - **Recommender (CF rating prediction):** RMSE `0.9073`, MAE `0.7124`, R2 `0.1072`; Ranking@10 (500 users): Precision `0.066`, Recall `0.66`, MAP `0.2567`.
 
-Deployment artifacts (`models/*_metadata.joblib`) record the selected best library and feature schema; `app.py` loads by metadata.
+Detailed summary: `reports/PROJECT_REPORT.md`. Deployment artifacts (`models/*_metadata.joblib`) record the selected best library and feature schema; `app.py` loads by metadata.
