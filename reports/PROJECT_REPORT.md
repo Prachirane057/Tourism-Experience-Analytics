@@ -50,8 +50,10 @@ Classes: Business, Couples, Family, Friends, Solo (imbalanced; Couples largest).
 - Pipeline/train/eval: `src/data_pipeline.py`, `src/train_regression.py`, `src/train_classification.py`, `src/recommender.py`, `src/eda.py`, `src/run_all.py`.
 - CLI inference: `src/predict.py`.
 - App: `app.py` (Rating Predictor, Visit Mode Classifier, Attraction Recommender, Analytics Dashboard).
+- Notebooks: `01_Data_Understanding.ipynb`, `notebooks/eda_analysis.ipynb`, `notebooks/modeling_results.ipynb`, `notebooks/recommendation_analysis.ipynb`.
+- Documentation: `reports/DATA_DICTIONARY.md`, `reports/MODEL_CARD.md`, `reports/APP_GUIDE.md`.
 - Artifacts: `models/*` (model + preprocessor + metadata), `reports/*` (metrics + figures).
-- Quality/handoff: `scripts/smoke_test.py`, `tests/test_smoke.py`, `Dockerfile`, `.github/workflows/smoke.yml`, `README.md`.
+- Quality/handoff: `scripts/smoke_test.py`, `scripts/execute_notebook.py`, `tests/test_smoke.py`, `Dockerfile`, `.github/workflows/smoke.yml`, `README.md`.
 
 ## How to run
 ```powershell

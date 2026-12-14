@@ -11,6 +11,8 @@ jobs:
           cache: "pip"
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Byte-compile sources
+        run: python -m compileall -q src app.py
       - name: Unit smoke tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Smoke test (data + models + recommender + CLI)

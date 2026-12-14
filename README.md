@@ -24,11 +24,19 @@ src/
   eda.py                       # EDA figures/summary
   run_all.py                   # one-command end-to-end runner
 scripts/smoke_test.py          # smoke test (data/models/app)
-tests/test_smoke.py            # pytest smoke tests
+scripts/execute_notebook.py    # headless notebook execution (nbclient)
+tests/test_smoke.py            # unittest smoke tests
+notebooks/                     # executed analysis notebooks (EDA/modeling/recommender)
 data/raw/                      # source Excel files
 data/processed/                # tourism_master.parquet / .csv
 models/                        # saved models + preprocessors + metadata
-reports/                       # metrics JSON/CSV and figures/
+reports/                       # metrics JSON/CSV, figures, docs
+reports/PROJECT_REPORT.md      # consolidated report
+reports/DATA_DICTIONARY.md     # schema + feature definitions
+reports/MODEL_CARD.md          # model use/limitations/metrics
+reports/APP_GUIDE.md           # app walkthrough + screenshot checklist
+requirements-lock.txt          # exact validated versions
+requirements-dev.txt           # notebook/dev tooling
 Dockerfile                     # containerized app
 .github/workflows/smoke.yml    # CI smoke test
 ```
@@ -37,7 +45,9 @@ Dockerfile                     # containerized app
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements.txt        # flexible ranges
+# pip install -r requirements-lock.txt # exact validated versions
+# pip install -r requirements-dev.txt  # notebooks + pytest tooling
 ```
 
 ## Run
@@ -64,6 +74,24 @@ streamlit run app.py
 ```
 
 Windows shortcuts: `run_pipeline.cmd`, `run_app.cmd`.
+
+## Notebooks
+Executed notebooks (open with Jupyter):
+- `01_Data_Understanding.ipynb` - raw table audit (9 tables, shapes, dtypes, missing/duplicates)
+- `notebooks/eda_analysis.ipynb` - EDA tables + figures
+- `notebooks/modeling_results.ipynb` - regression/classification holdout, CV, importance, confusion matrix
+- `notebooks/recommendation_analysis.ipynb` - recommender examples + metrics
+
+Re-execute all notebooks:
+```powershell
+python scripts/execute_notebook.py 01_Data_Understanding.ipynb notebooks/eda_analysis.ipynb notebooks/modeling_results.ipynb notebooks/recommendation_analysis.ipynb
+```
+
+## Documentation
+- `reports/PROJECT_REPORT.md` - consolidated results report
+- `reports/DATA_DICTIONARY.md` - raw schema, master columns, features, data-quality notes
+- `reports/MODEL_CARD.md` - intended use, metrics, limitations for all three models
+- `reports/APP_GUIDE.md` - module walkthrough + screenshot checklist
 
 ## Smoke test
 ```powershell
