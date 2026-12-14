@@ -55,9 +55,15 @@ python -m src.train_classification
 python -m src.recommender
 python -m src.eda
 
+# CLI predictions (uses saved artifacts)
+python -m src.predict rating --user-continent Europe --user-region "Western Europe" --user-country "United Kingdom" --user-city London --attraction-id 640 --visit-mode Couples --year 2018 --month 7
+python -m src.predict visit-mode --user-continent Europe --user-region "Western Europe" --user-country "United Kingdom" --user-city London --attraction-id 640 --year 2018 --month 7
+
 # Launch app
 streamlit run app.py
 ```
+
+Windows shortcuts: `run_pipeline.cmd`, `run_app.cmd`.
 
 ## Smoke test
 ```powershell

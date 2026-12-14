@@ -62,8 +62,10 @@ def main() -> None:
 
     reg_meta = joblib.load(MODELS_DIR / "rating_metadata.joblib")
     clf_meta = joblib.load(MODELS_DIR / "visit_mode_metadata.joblib")
-    reg_model = gbdt.load(reg_meta["library"], MODELS_DIR / "rating_regressor.json")
-    clf_model = gbdt.load(clf_meta["library"], MODELS_DIR / "visit_mode_classifier.txt")
+    reg_ext = "json" if reg_meta["library"] == "xgboost" else "txt"
+    clf_ext = "json" if clf_meta["library"] == "xgboost" else "txt"
+    reg_model = gbdt.load(reg_meta["library"], MODELS_DIR / f"rating_regressor.{reg_ext}")
+    clf_model = gbdt.load(clf_meta["library"], MODELS_DIR / f"visit_mode_classifier.{clf_ext}")
     check("regression model loads", reg_model is not None)
     check("classification model loads", clf_model is not None)
     check("regression metadata has features", len(reg_meta.get("features", [])) > 5)
@@ -83,6 +85,18 @@ def main() -> None:
         check(f"report {name}", path.exists())
         data = json.loads(path.read_text(encoding="utf-8"))
         check(f"report {name} non-empty", isinstance(data, dict) and len(data) > 0)
+
+    # CLI predictor
+    import subprocess
+    cli = subprocess.run(
+        [sys.executable, "-m", "src.predict", "rating",
+         "--user-continent", "Europe", "--user-region", "Western Europe",
+         "--user-country", "United Kingdom", "--user-city", "London",
+         "--attraction-id", "640", "--visit-mode", "Couples", "--year", "2018", "--month", "7"],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    check("cli rating runs", cli.returncode == 0, (cli.stderr or cli.stdout)[-200:])
+    check("cli rating output", "Predicted rating:" in cli.stdout)
 
     if args.with_app:
         from streamlit.testing.v1 import AppTest

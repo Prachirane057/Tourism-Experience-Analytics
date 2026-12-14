@@ -26,11 +26,15 @@ TARGET = "VisitModeName"
 LIBRARIES = ("xgboost", "lightgbm")
 LIBRARY_LABELS = {"xgboost": "XGBoost", "lightgbm": "LightGBM"}
 
-MODEL_PATH = config.MODELS_DIR / "visit_mode_classifier.json"
 PREPROCESSOR_PATH = config.MODELS_DIR / "visit_mode_preprocessor.joblib"
 METRICS_PATH = config.REPORTS_DIR / "classification_metrics.json"
 COMPARISON_PATH = config.REPORTS_DIR / "classification_model_comparison.csv"
 REPORT_PATH = config.REPORTS_DIR / "classification_report.csv"
+
+
+def _model_path(library: str):
+    ext = "json" if library == "xgboost" else "txt"
+    return config.MODELS_DIR / f"visit_mode_classifier.{ext}"
 
 
 def _fit_fold(train_df: pd.DataFrame, apply_df: pd.DataFrame):
@@ -139,9 +143,7 @@ def main() -> None:
 
     best_name = comparison.iloc[0]["model"]
     best_library = "xgboost" if best_name == "XGBoost" else "lightgbm"
-    model_path = config.MODELS_DIR / (
-        "visit_mode_classifier.json" if best_library == "xgboost" else "visit_mode_classifier.txt"
-    )
+    model_path = _model_path(best_library)
 
     booster, pre = train_deployment_model(master, classes, best_library)
     gbdt.save(best_library, booster, model_path)
