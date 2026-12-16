@@ -93,6 +93,13 @@ python scripts/execute_notebook.py 01_Data_Understanding.ipynb notebooks/eda_ana
 - `reports/MODEL_CARD.md` - intended use, metrics, limitations for all three models
 - `reports/APP_GUIDE.md` - module walkthrough + screenshot checklist
 
+## Accuracy check
+Retrains on a fresh 80% split and scores the untouched 20% (no train leakage):
+```powershell
+python scripts/evaluate_models.py
+```
+Writes `reports/accuracy_check.json` with regression/classification/recommender hold-out metrics.
+
 ## Smoke test
 ```powershell
 python scripts/smoke_test.py
